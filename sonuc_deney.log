@@ -1,0 +1,98 @@
+temiz             CER 0.044  WER 0.075
+beyaz     20 dB   CER 0.052  WER 0.088
+beyaz     10 dB   CER 0.073  WER 0.123
+beyaz      5 dB   CER 0.101  WER 0.172
+beyaz      0 dB   CER 0.158  WER 0.262
+pembe     20 dB   CER 0.047  WER 0.080
+pembe     10 dB   CER 0.062  WER 0.103
+pembe      5 dB   CER 0.077  WER 0.128
+pembe      0 dB   CER 0.116  WER 0.195
+ugultu    20 dB   CER 0.095  WER 0.163
+ugultu    10 dB   CER 0.284  WER 0.467
+ugultu     5 dB   CER 0.445  WER 0.688
+ugultu     0 dB   CER 0.601  WER 0.856
+== temel {'n_fft': 512, 'hop_length': 160, 'n_mels': 64}
+epoch  1  train 6.360  val 3.056  CER 1.000  WER 1.000  169 s
+epoch  2  train 2.991  val 2.711  CER 1.000  WER 1.000  171 s
+epoch  3  train 1.703  val 0.947  CER 0.316  WER 0.652  170 s
+epoch  4  train 0.743  val 0.562  CER 0.169  WER 0.335  171 s
+epoch  5  train 0.547  val 0.438  CER 0.132  WER 0.251  170 s
+epoch  6  train 0.441  val 0.361  CER 0.110  WER 0.209  170 s
+epoch  7  train 0.364  val 0.313  CER 0.095  WER 0.173  172 s
+epoch  8  train 0.325  val 0.285  CER 0.086  WER 0.157  173 s
+epoch  9  train 0.283  val 0.260  CER 0.079  WER 0.142  171 s
+epoch 10  train 0.277  val 0.258  CER 0.079  WER 0.143  170 s
+== temel test CER 0.066  WER 0.128
+== nfft256 {'n_fft': 256, 'hop_length': 160, 'n_mels': 64}
+epoch  1  train 6.404  val 3.057  CER 1.000  WER 1.000  739 s
+epoch  2  train 3.014  val 2.920  CER 0.999  WER 1.000  972 s
+epoch  3  train 2.007  val 1.060  CER 0.344  WER 0.704  166 s
+epoch  4  train 0.825  val 0.612  CER 0.179  WER 0.357  167 s
+epoch  5  train 0.569  val 0.484  CER 0.151  WER 0.277  169 s
+epoch  6  train 0.464  val 0.376  CER 0.116  WER 0.223  172 s
+epoch  7  train 0.388  val 0.322  CER 0.098  WER 0.180  166 s
+epoch  8  train 0.341  val 0.299  CER 0.090  WER 0.165  166 s
+epoch  9  train 0.299  val 0.277  CER 0.082  WER 0.149  168 s
+epoch 10  train 0.294  val 0.276  CER 0.082  WER 0.148  171 s
+== nfft256 test CER 0.070  WER 0.141
+== nfft1024 {'n_fft': 1024, 'hop_length': 160, 'n_mels': 64}
+epoch  1  train 6.342  val 3.056  CER 1.000  WER 1.000  172 s
+epoch  2  train 2.932  val 2.503  CER 1.000  WER 1.000  173 s
+epoch  3  train 1.565  val 1.053  CER 0.340  WER 0.670  172 s
+epoch  4  train 0.737  val 0.640  CER 0.192  WER 0.393  170 s
+epoch  5  train 0.543  val 0.428  CER 0.132  WER 0.254  172 s
+epoch  6  train 0.434  val 0.344  CER 0.107  WER 0.209  169 s
+epoch  7  train 0.362  val 0.310  CER 0.093  WER 0.175  171 s
+epoch  8  train 0.324  val 0.293  CER 0.087  WER 0.162  169 s
+epoch  9  train 0.278  val 0.270  CER 0.081  WER 0.147  166 s
+epoch 10  train 0.275  val 0.269  CER 0.081  WER 0.151  167 s
+== nfft1024 test CER 0.066  WER 0.131
+== hop80 {'n_fft': 512, 'hop_length': 80, 'n_mels': 64}
+epoch  1  train 10.350  val 3.065  CER 1.000  WER 1.000  247 s
+epoch  2  train 3.022  val 2.904  CER 1.000  WER 1.000  262 s
+epoch  3  train 2.101  val 1.693  CER 0.583  WER 0.942  259 s
+epoch  4  train 0.988  val 0.718  CER 0.218  WER 0.445  262 s
+epoch  5  train 0.699  val 0.565  CER 0.173  WER 0.335  260 s
+epoch  6  train 0.555  val 0.449  CER 0.138  WER 0.264  261 s
+epoch  7  train 0.453  val 0.384  CER 0.115  WER 0.201  257 s
+epoch  8  train 0.396  val 0.340  CER 0.104  WER 0.180  261 s
+epoch  9  train 0.347  val 0.314  CER 0.097  WER 0.170  260 s
+epoch 10  train 0.340  val 0.310  CER 0.093  WER 0.166  259 s
+== hop80 test CER 0.086  WER 0.165
+== hop320 {'n_fft': 512, 'hop_length': 320, 'n_mels': 64}
+epoch  1  train 4.433  val 3.045  CER 1.000  WER 1.000  136 s
+epoch  2  train 2.910  val 2.480  CER 0.998  WER 1.000  134 s
+epoch  3  train 1.418  val 0.759  CER 0.223  WER 0.399  134 s
+epoch  4  train 0.634  val 0.525  CER 0.145  WER 0.254  134 s
+epoch  5  train 0.484  val 0.403  CER 0.112  WER 0.196  134 s
+epoch  6  train 0.398  val 0.336  CER 0.095  WER 0.166  133 s
+epoch  7  train 0.340  val 0.312  CER 0.086  WER 0.152  134 s
+epoch  8  train 0.300  val 0.280  CER 0.080  WER 0.139  133 s
+epoch  9  train 0.267  val 0.264  CER 0.075  WER 0.131  133 s
+epoch 10  train 0.263  val 0.263  CER 0.076  WER 0.130  135 s
+== hop320 test CER 0.064  WER 0.110
+== mel40 {'n_fft': 512, 'hop_length': 160, 'n_mels': 40}
+epoch  1  train 6.580  val 3.059  CER 1.000  WER 1.000  164 s
+epoch  2  train 3.001  val 2.793  CER 1.000  WER 1.000  155 s
+epoch  3  train 1.805  val 0.914  CER 0.294  WER 0.662  154 s
+epoch  4  train 0.792  val 0.675  CER 0.224  WER 0.436  156 s
+epoch  5  train 0.565  val 0.424  CER 0.126  WER 0.234  155 s
+epoch  6  train 0.449  val 0.349  CER 0.104  WER 0.201  156 s
+epoch  7  train 0.378  val 0.322  CER 0.098  WER 0.179  156 s
+epoch  8  train 0.325  val 0.278  CER 0.082  WER 0.148  156 s
+epoch  9  train 0.284  val 0.270  CER 0.079  WER 0.141  155 s
+epoch 10  train 0.281  val 0.269  CER 0.079  WER 0.137  156 s
+== mel40 test CER 0.065  WER 0.125
+== mel80 {'n_fft': 512, 'hop_length': 160, 'n_mels': 80}
+epoch  1  train 6.331  val 3.055  CER 1.000  WER 1.000  175 s
+epoch  2  train 2.971  val 2.665  CER 1.000  WER 1.000  175 s
+epoch  3  train 1.777  val 1.019  CER 0.303  WER 0.648  176 s
+epoch  4  train 0.801  val 0.559  CER 0.167  WER 0.323  175 s
+epoch  5  train 0.575  val 0.446  CER 0.124  WER 0.222  177 s
+epoch  6  train 0.444  val 0.377  CER 0.105  WER 0.197  175 s
+epoch  7  train 0.380  val 0.337  CER 0.099  WER 0.179  176 s
+epoch  8  train 0.330  val 0.308  CER 0.093  WER 0.166  175 s
+epoch  9  train 0.293  val 0.290  CER 0.087  WER 0.157  175 s
+epoch 10  train 0.286  val 0.283  CER 0.083  WER 0.147  176 s
+== mel80 test CER 0.068  WER 0.129
+{"toplam": {"kelime": 6989, "degisim": 495, "silme": 27, "ekleme": 0}, "karisan": [["four", "o", 12], ["left", "lef", 12], ["follow", "forward", 8], ["tree", "three", 8], ["one", "follow", 7], ["nine", "bed", 7], ["three", "tree", 7], ["visual", "visua", 6], ["left", "yes", 6], ["right", "bed", 5], ["go", "no", 5], ["two", "tw", 5]], "en_hatali": [["learn", 0.446, 56], ["follow", 0.403, 62], ["forward", 0.25, 48], ["visual", 0.238, 63], ["four", 0.174, 265], ["tree", 0.117, 205], ["down", 0.109, 248], ["left", 0.103, 242], ["backward", 0.102, 49], ["cat", 0.081, 186], ["nine", 0.078, 243], ["one", 0.078, 218]], "silinen": [["four", 8], ["two", 2], ["house", 2], ["tree", 2], ["learn", 2]], "eklenen": []}

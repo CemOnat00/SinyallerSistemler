@@ -1,0 +1,10 @@
+yes no up down
+left right on off
+stop go zero one
+two three four five
+six seven eight nine
+bed bird cat dog
+happy house marvin
+sheila tree wow
+forward backward follow
+learn visual yes

@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+# parametre deneyinde egitilen yedi ek model (analyze.py parametre ile yeniden uretilir)
+model_p_*.pt
+# ses kayitlari (konusmaci sesleri) ve rapor dosyalari depoya konmaz
+kayitlar/*/
+*.docx
+*.pdf
+~$*
+sayfalar.png
+00-Crash-Course-NumPy/
+CLAUDE.md
