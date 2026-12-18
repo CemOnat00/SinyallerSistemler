@@ -18,7 +18,7 @@ Deneyler ve sonuçlar ön raporda ayrıntılı anlatılmıştır. Bu depo yalnı
 | model_temel.pt | Temel eğitilmiş model (n_fft 512, hop_length 160, n_mels 64) |
 | sonuc_*.json, sonuc_*.csv, sonuc_deney.log | Deney çıktıları |
 | sekil_*.png | Rapordaki grafikler ve spektrogramlar |
-| kayitlar/cumleler.txt | Kayıtlarda okunan 10 cümle |
+| kayitlar/cumleler.txt | Kayıtlarda okunan 10 kelime dizisi |
 
 Dosyalar bilerek tek klasörde tutulmuştur. Kod sonuç dosyalarını çalıştırıldığı klasöre yazar.
 
@@ -69,7 +69,7 @@ kayitlar/gurultulu/cem/01.wav ... 10.wav
 kayitlar/gurultulu/arkadas/01.wav ... 10.wav
 ```
 
-Dosya adının sonundaki sayı, `kayitlar/cumleler.txt` içindeki cümle numarasıdır. Başka konuşmacı ya da ortam için yeni klasör açmak yeterlidir. m4a dosyaları macOS'ta şöyle çevrilir:
+Dosya adının sonundaki sayı, `kayitlar/cumleler.txt` içindeki dizi numarasıdır. Başka konuşmacı ya da ortam için yeni klasör açmak yeterlidir. m4a dosyaları macOS'ta şöyle çevrilir:
 
 ```
 afconvert -f WAVE -d LEI16@16000 -c 1 giris.m4a cikis.wav
@@ -79,4 +79,4 @@ Konuşmacı seslerini içerdiği için kayıtların kendisi depoya konmamıştı
 
 ## Temel sonuçlar
 
-Test kümesindeki 2000 dizide kayıp 0.162, CER 0.044, WER 0.075 çıkmıştır. Beyaz gürültüde 0 dB SNR için WER 0.262, kalabalık uğultusunda 0.856'dır. Kendi kayıtlarımızda (iki konuşmacı, iki ortam, 40 kayıt) sessiz ortamda CER 0.052, gürültülü ortamda 0.106 ölçülmüştür. Ayrıntılar `sonuc_*.json` dosyalarındadır.
+Test kümesindeki 2000 dizide kayıp 0.162, CER 0.044, WER 0.075 çıkmıştır. Beyaz gürültüde 0 dB SNR için WER 0.262, kalabalık uğultusunda 0.856'dır. Kendi kayıtlarında (iki konuşmacı, iki ortam, 40 kayıt) sessiz ortamda CER 0.052, gürültülü ortamda 0.106 ölçülmüştür. Ayrıntılar `sonuc_*.json` dosyalarındadır.
