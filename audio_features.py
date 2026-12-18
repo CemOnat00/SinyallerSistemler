@@ -1,9 +1,9 @@
 """Ses okuma, log-Mel çıkarma, gürültü ekleme ve kelime dizisi veri seti."""
 
 import re
+from functools import lru_cache
 from pathlib import Path
 
-import librosa
 import numpy as np
 import soundfile as sf
 import torch
@@ -24,17 +24,46 @@ def text_to_ids(text):
 
 def load_wav(path):
     y, sr = sf.read(path, dtype="float32", always_2d=True)
-    y = y.mean(axis=1)
     if sr != SR:
-        y = librosa.resample(y, orig_sr=sr, target_sr=SR)
-    return y
+        raise ValueError(f"{path}: örnekleme hızı {sr} Hz, {SR} Hz bekleniyor")
+    return y.mean(axis=1)
+
+
+def hz_to_mel(f):
+    # Slaney ölçeği: 1 kHz altında doğrusal, üstünde logaritmik
+    f = np.asarray(f, dtype=np.float64)
+    return np.where(f < 1000, f / (200 / 3), 15 + np.log(np.maximum(f, 1000) / 1000) / (np.log(6.4) / 27))
+
+
+def mel_to_hz(m):
+    m = np.asarray(m, dtype=np.float64)
+    return np.where(m < 15, m * (200 / 3), 1000 * np.exp((np.log(6.4) / 27) * (m - 15)))
+
+
+def mel_edges(n_mels):
+    """Süzgeçlerin köşe frekansları (Hz): n_mels + 2 nokta, 0 Hz ile Nyquist arası, Mel'de eşit aralıklı."""
+    return mel_to_hz(np.linspace(hz_to_mel(0), hz_to_mel(SR / 2), n_mels + 2))
+
+
+@lru_cache(maxsize=None)
+def mel_filterbank(n_fft, n_mels):
+    """(n_mels, n_fft//2+1) üçgen süzgeç matrisi; her süzgeç alanı 1 olacak biçimde ölçeklenir."""
+    freqs = np.arange(n_fft // 2 + 1) * SR / n_fft
+    edges = mel_edges(n_mels)
+    lower = (freqs[None, :] - edges[:-2, None]) / np.diff(edges)[:-1, None]
+    upper = (edges[2:, None] - freqs[None, :]) / np.diff(edges)[1:, None]
+    weights = np.maximum(0, np.minimum(lower, upper))
+    return weights * (2 / (edges[2:] - edges[:-2]))[:, None]
 
 
 def log_mel(y, n_fft=512, hop_length=160, n_mels=64, normalize=True):
     # Pencere boyu n_fft ile aynı: n_fft değişince zaman/frekans çözünürlüğü de değişir
-    mel = librosa.feature.melspectrogram(
-        y=y, sr=SR, n_fft=n_fft, win_length=n_fft, hop_length=hop_length,
-        n_mels=n_mels, power=2.0)
+    y = np.pad(y, n_fft // 2)  # ilk ve son kare sinyalin ortasına denk gelsin
+    n_frames = 1 + (len(y) - n_fft) // hop_length
+    idx = np.arange(n_fft)[None, :] + hop_length * np.arange(n_frames)[:, None]
+    window = np.hanning(n_fft + 1)[:-1]  # periyodik Hann
+    power = np.abs(np.fft.rfft(y[idx] * window, axis=1)) ** 2
+    mel = mel_filterbank(n_fft, n_mels) @ power.T
     feat = np.log(mel + 1e-6)
     if normalize:
         feat = (feat - feat.mean()) / (feat.std() + 1e-5)

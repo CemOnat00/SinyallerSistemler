@@ -11,7 +11,7 @@ Deneyler ve sonuçlar ön raporda ayrıntılı anlatılmıştır. Bu depo yalnı
 
 | Dosya | İçerik |
 |---|---|
-| audio_features.py | Ses okuma, log-Mel çıkarma, SNR ayarlı gürültü ekleme, dizi veri seti, kayıtların listelenmesi |
+| audio_features.py | Ses okuma, log-Mel çıkarma (STFT ve Mel süzgeç bankası NumPy ile elle yazılmıştır), SNR ayarlı gürültü ekleme, dizi veri seti, kayıtların listelenmesi |
 | model.py | CNN-BiLSTM-CTC modeli (2 925 917 parametre) ve greedy kod çözme |
 | train_eval.py | Eğitim, test, ezberleme kontrolü ve tek ses dosyasını metne çevirme |
 | analyze.py | Spektrogram, gürültü ve parametre deneyleri, grafikler, kayıt değerlendirmesi |

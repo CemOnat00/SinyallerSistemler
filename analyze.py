@@ -14,8 +14,6 @@ from collections import Counter
 from pathlib import Path
 
 import jiwer
-import librosa
-import librosa.display
 import matplotlib
 
 matplotlib.use("Agg")
@@ -23,7 +21,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from audio_features import (RECORD_DIR, SR, SequenceDataset, add_noise, list_recordings,
-                            load_noise, load_wav, log_mel, make_babble)
+                            load_noise, load_wav, log_mel, make_babble, mel_edges)
 from train_eval import (BASE_MEL, decode_loader, load_model, make_loader, train,
                         transcribe)
 
@@ -39,12 +37,15 @@ CONFIGS = {"temel": {}, "nfft256": dict(n_fft=256), "nfft1024": dict(n_fft=1024)
 
 def draw_mel(ax, y, title, n_fft=512, hop_length=160, n_mels=64):
     feat = log_mel(y, n_fft, hop_length, n_mels, normalize=False) * 10 / np.log(10)
-    img = librosa.display.specshow(
-        feat, sr=SR, n_fft=n_fft, hop_length=hop_length, x_axis="time",
-        y_axis="mel", cmap="magma", vmin=-60, vmax=20, ax=ax)
+    times = np.arange(feat.shape[1] + 1) * hop_length / SR
+    img = ax.pcolormesh(times, np.arange(n_mels + 1), feat, cmap="magma",
+                        vmin=-60, vmax=20, shading="flat")
+    # Dikey eksen Mel bandı sırasıdır, etiketler bandın merkez frekansıdır
+    ticks = np.linspace(0, n_mels - 1, 6).astype(int)
+    ax.set_yticks(ticks + 0.5, [f"{mel_edges(n_mels)[t + 1]:.0f}" for t in ticks])
     ax.set_title(title, fontsize=10)
     ax.set_xlabel("Zaman (s)")
-    ax.set_ylabel("Frekans (Hz)")
+    ax.set_ylabel("Frekans (Hz, Mel ölçeği)")
     return img
 
 
